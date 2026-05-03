@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多模态AI普惠金融与健康服务一体化平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #154c9c 0%, #2a7bcc 100%);
+            min-height: 100vh;
+            padding: 40px 25px;
+            transition: all 0.4s ease;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 45px;
+        }
+        .header h1 {
+            font-size: 34px;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+        .header p {
+            font-size: 17px;
+            opacity: 0.95;
+            letter-spacing: 1px;
+        }
+        .grid-box {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-bottom: 120px;
+        }
+        .card-span {
+            grid-column: span 3;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 20, 80, 0.18);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+        }
+        .card-title {
+            font-size: 22px;
+            color: #154c9c;
+            border-left: 5px solid #2a7bcc;
+            padding-left: 14px;
+            margin-bottom: 22px;
+        }
+        input, select {
+            width: 100%;
+            height: 50px;
+            padding: 0 18px;
+            margin: 10px 0;
+            border: 1px solid #d1dceb;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+        input:focus, select:focus {
+            border-color: #2a7bcc;
+            box-shadow: 0 0 0 4px rgba(42,123,204,0.15);
+            outline: none;
+        }
+        .btn {
+            width: 100%;
+            height: 50px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #154c9c, #2a7bcc);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            opacity: 0.9;
+            letter-spacing: 1px;
+        }
+        .result-area {
+            margin-top: 15px;
+            padding: 16px;
+            background: #f5f8fd;
+            border-radius: 12px;
+            min-height: 50px;
+            line-height: 1.8;
+            color: #333;
+        }
+        pre {
+            background: #f5f8fd;
+            padding: 16px;
+            border-radius: 12px;
+            margin-top: 12px;
+            white-space: pre-wrap;
+            color: #333;
+        }
+        /* 老年模式样式 */
+        body.elder-mode {
+            background: #1e293b;
+        }
+        body.elder-mode * {
+            font-size: 21px !important;
+        }
+        body.elder-mode input,
+        body.elder-mode select {
+            height: 58px !important;
+            border-width: 2px;
+        }
+        body.elder-mode .btn {
+            height: 58px !important;
+        }
+        /* 底部固定按钮栏 */
+        .fixed-btn-bar {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+        }
+        .base-btn {
+            padding: 16px 28px;
+            border-radius: 50px;
+            border: none;
+            font-size: 17px;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+            transition: 0.3s;
+        }
+        .mode-btn {
+            background: #2a7bcc;
+            color: #fff;
+        }
+        .avatar-btn {
+            background: #36b37e;
+            color: #fff;
+        }
+        .warn-btn {
+            background: #e53e3e;
+            color: #fff;
+        }
+        .base-btn:hover {
+            filter: brightness(1.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>基于多模态AI普惠金融与健康服务一体化平台</h1>
+            <p>健康监护 · 金融反诈 · 智能交互 · 亲情守护综合服务系统</p >
+        </div>
+
+        <div class="grid-box">
+            <div class="card">
+                <h3 class="card-title">用户注册中心</h3>
+                <input type="text" id="username" placeholder="请输入登录账号">
+                <input type="password" id="pwd" placeholder="请输入登录密码">
+                <input type="text" id="realname" placeholder="请填写真实姓名">
+                <select id="role">
+                    <option value="elder">老年用户</option>
+                    <option value="family">家属青少年用户</option>
+                </select>
+                <button class="btn" onclick="register()">提交注册信息</button>
+                <div class="result-area" id="regRes"></div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">健康数据管理</h3>
+                <input type="number" id="uid" placeholder="输入个人用户编号">
+                <select id="healthType">
+                    <option>血压健康监测</option>
+                    <option>血糖健康监测</option>
+                </select>
+                <input type="text" id="healthVal" placeholder="填写具体测量数值">
+                <button class="btn" onclick="addHealth()">录入健康数据</button>
+                <div class="result-area" id="healthRes"></div>
+
+                <hr style="margin:18px 0;border:#eee">
+                <input type="number" id="queryUid" placeholder="输入编号查询健康档案">
+                <button class="btn" onclick="getHealth()">查看全部健康记录</button>
+                <pre id="healthList"></pre>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">亲情关系绑定</h3>
+                <input type="number" id="oldId" placeholder="填写老年人用户ID">
+                <input type="number" id="youngId" placeholder="填写家属子女用户ID">
+                <select id="relation">
+                    <option>父子亲属关系</option>
+                    <option>母子亲属关系</option>
+                    <option>其他亲属关系</option>
+                </select>
+                <button class="btn" onclick="bindFamily()">建立亲情监护绑定</button>
+                <div class="result-area" id="familyRes"></div>
+            </div>
+
+            <div class="card card-span">
+                <h3 class="card-title">AI普惠金融反诈科普专区</h3>
+                <p style="color:#666;margin-bottom:12px">智能讲解理财常识、电信诈骗防范、老年财产安全防护知识</p >
+                <input type="text" id="financeMsg" placeholder="输入想要咨询的金融安全相关问题">
+                <button class="btn" onclick="financeAi()">开始智能科普解答</button>
+                <div class="result-area" id="financeRes"></div>
+            </div>
+
+            <div class="card card-span">
+                <h3 class="card-title">AI健康智能咨询服务</h3>
+                <p style="color:#666;margin-bottom:12px">健康问诊咨询、日常养生指导、慢性病健康管理建议</p >
+                <input type="text" id="aiInput" placeholder="输入健康相关问题进行咨询">
+                <button class="btn" onclick="aiChat()">一键获取专业解答</button>
+                <div class="result-area" id="aiAnswer">
+                    您好，我是专属健康与金融科普助手，您可以咨询健康养护、财产安全、防诈骗相关各类问题，我将为您详细解答。
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fixed-btn-bar">
+        <button class="base-btn mode-btn" onclick="toggleElderMode()">切换老年模式</button>
+        <button class="base-btn avatar-btn" onclick="customAvatar()">自定义科普助手形象</button>
+        <button class="base-btn warn-btn" onclick="emergencyCall()">一键报警 联系家属</button>
+    </div>
+
+    <script>
+        const baseUrl = "http://localhost:8080";
+
+        function register(){
+            let data = {
+                username:document.getElementById("username").value,
+                password:document.getElementById("pwd").value,
+                realName:document.getElementById("realname").value,
+                roleType:document.getElementById("role").value
+            }
+            fetch(baseUrl+"/user/register",{
+                method:"POST",
+                headers:{"Content-Type":"application/json"},
+                body:JSON.stringify(data)
+            }).then(res=>res.text()).then(res=>{
+                document.getElementById("regRes").innerText = res;
+            })
+        }
+
+        function addHealth(){
+            let data = {
+                userId:document.getElementById("uid").value,
+                recordType:document.getElementById("healthType").value,
+                value:document.getElementById("healthVal").value
+            }
+            fetch(baseUrl+"/health/add",{
+                method:"POST",
+                headers:{"Content-Type":"application/json"},
+                body:JSON.stringify(data)
+            }).then(res=>res.text()).then(res=>{
+                document.getElementById("healthRes").innerText = res;
+            })
+        }
+
+        function getHealth(){
+            let id = document.getElementById("queryUid").value;
+            fetch(baseUrl+"/health/list/"+id)
+            .then(res=>res.json())
+            .then(res=>{
+                document.getElementById("healthList").innerText = JSON.stringify(res,null,2);
+            })
+        }
+
+        function bindFamily(){
+            let data = {
+                elderUserId:document.getElementById("oldId").value,
+                childUserId:document.getElementById("youngId").value,
+                relationType:document.getElementById("relation").value
+            }
+            fetch(baseUrl+"/family/bind",{
+                method:"POST",
+                headers:{"Content-Type":"application/json"},
+                body:JSON.stringify(data)
+            }).then(res=>res.text()).then(res=>{
+                document.getElementById("familyRes").innerText = res;
+            })
+        }
+
+        function aiChat(){
+            let msg = document.getElementById("aiInput").value;
+            fetch(baseUrl+"/ai/chat",{
+                method:"POST",
+                headers:{"Content-Type":"application/json"},
+                body:JSON.stringify({message:msg})
+            }).then(res=>res.json()).then(res=>{
+                document.getElementById("aiAnswer").innerText = res.answer;
+            })
+        }
+
+        function financeAi(){
+            let msg = document.getElementById("financeMsg").value;
+            fetch(baseUrl+"/ai/chat",{
+                method:"POST",
+                headers:{"Content-Type":"application/json"},
+                body:JSON.stringify({message:msg})
+            }).then(res=>res.json()).then(res=>{
+                document.getElementById("financeRes").innerText = res.answer;
+            })
+        }
+
+        let elderFlag = false;
+        function toggleElderMode(){
+            elderFlag = !elderFlag;
+            document.body.classList.toggle("elder-mode",elderFlag);
+            alert(elderFlag?"老年极简模式已开启，字体放大操作简化":"标准模式已恢复");
+        }
+
+        function customAvatar(){
+            alert("可自主选择警察、医生、卡通虚拟形象，系统AI自动生成，无版权肖像风险");
+        }
+
+        function emergencyCall(){
+            alert("紧急预警已发出，正在通知绑定家属，同步联动应急报警通道");
+        }
+    </script>
+</body>
+</html>
+// 老年模式前后端联动代码
+let currentUserId = 1; // 这里先写死，后续登录成功后赋值为实际用户ID
+const baseUrl = "http://12383tx3gt838";
+
+// 页面加载时，自动读取用户模式
+window.onload = function() {
+    checkUserElderMode();
+};
+
+// 读取并设置老年模式
+function checkUserElderMode() {
+    fetch(`${baseUrl}/user/getElderMode/${currentUserId}`)
+        .then(res => res.text())
+        .then(res => {
+            if (res === "1") {
+                document.body.classList.add("elder-mode");
+                alert("检测到您已开启老年模式");
+            }
+        });
+}
+
+// 切换老年模式按钮
+function toggleElderMode() {
+    const isActive = document.body.classList.contains("elder-mode");
+    const newMode = isActive ? 0 : 1;
+
+    fetch(`${baseUrl}/user/setElderMode?userId=${currentUserId}&mode=${newMode}`, {
+        method: "POST"
+    }).then(res => res.text())
+    .then(res => {
+        alert(res);
+        document.body.classList.toggle("elder-mode");
+    });
+}
+<div class="modal" id="avatarModal" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:white; padding:30px; border-radius:15px; z-index:1000;">
+    <h3>选择你的科普助手形象</h3>
+    <select id="avatarType">
+        <option value="police">反诈警察</option>
+        <option value="doctor">健康医生</option>
+        <option value="cartoon">卡通助手</option>
+    </select>
+    <button onclick="saveAvatar()" style="margin-top:15px;">保存设置</button>
+    <button onclick="document.getElementById('avatarModal').style.display='none'" style="margin-top:15px; background:#999;">关闭</button>
+</div>
+
+<!-- 显示当前形象 -->
+<div id="currentAvatar" style="position:fixed; top:10px; right:10px; background:#fff; padding:10px; border-radius:10px;">
+    当前助手：<span id="avatarName">卡通助手</span>
+</div>
+// 形象选择相关
+function openAvatarModal() {
+    document.getElementById('avatarModal').style.display = 'block';
+}
+
+function saveAvatar() {
+    const type = document.getElementById('avatarType').value;
+    fetch(`${baseUrl}/avatar/save`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            userId: currentUserId,
+            avatarType: type
+        })
+    }).then(res => res.text())
+    .then(res => {
+        alert(res);
+        document.getElementById('avatarModal').style.display = 'none';
+        // 更新显示
+        const names = {police:"反诈警察", doctor:"健康医生", cartoon:"卡通助手"};
+        document.getElementById('avatarName').innerText = names[type];
+    });
+}
+
+// 页面加载时读取用户形象
+function loadUserAvatar() {
+    fetch(`${baseUrl}/avatar/get/${currentUserId}`)
+    .then(res => res.json())
+    .then(res => {
+        if (res && res.avatarType) {
+            const names = {police:"反诈警察", doctor:"健康医生", cartoon:"卡通助手"};
+            document.getElementById('avatarName').innerText = names[res.avatarType];
+            document.getElementById('avatarType').value = res.avatarType;
+        }
+    });
+}
+
+// 在window.onload里加上
+window.onload = function() {
+    checkUserElderMode();
+    loadUserAvatar(); // 新增这行
+};
